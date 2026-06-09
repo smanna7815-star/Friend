@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Friend Memory</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+background:#000;
+overflow:hidden;
+font-family:Arial,sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+}
+
+.page{
+width:100%;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+.btn{
+margin-top:50px;
+padding:14px 35px;
+border:none;
+border-radius:30px;
+background:#ffd86b;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+box-shadow:0 0 20px #ffd86b;
+}
+
+.container{
+position:relative;
+}
+
+.text{
+font-size:90px;
+font-weight:bold;
+color:transparent;
+-webkit-text-stroke:3px #ffd86b;
+position:relative;
+}
+
+.fill{
+position:absolute;
+top:0;
+left:0;
+font-size:90px;
+font-weight:bold;
+color:#ffd86b;
+text-shadow:
+0 0 10px #ffd86b,
+0 0 20px #ffd86b,
+0 0 40px #ffd86b,
+0 0 80px #ffd86b;
+width:0%;
+overflow:hidden;
+white-space:nowrap;
+animation:fillText 8s linear forwards;
+}
+
+.ball{
+position:absolute;
+width:18px;
+height:18px;
+background:#fff2a8;
+border-radius:50%;
+box-shadow:
+0 0 15px #fff2a8,
+0 0 30px #ffd86b,
+0 0 60px #ffd86b,
+0 0 100px #ffd86b;
+left:0;
+top:-50px;
+animation:moveBall 8s linear forwards;
+}
+
+.beam{
+position:absolute;
+width:50px;
+height:150px;
+background:linear-gradient(
+to bottom,
+rgba(255,220,120,1),
+rgba(255,220,120,.8),
+rgba(255,220,120,.3),
+transparent
+);
+filter:blur(12px);
+left:-15px;
+top:10px;
+animation:moveBall 8s linear forwards;
+}
+
+@keyframes fillText{
+0%{width:0%;}
+100%{width:100%;}
+}
+
+@keyframes moveBall{
+0%{
+left:10px;
+top:-50px;
+}
+100%{
+left:330px;
+top:-15px;
+}
+}
+
+.quote-animation{
+text-align:center;
+font-size:30px;
+font-weight:bold;
+line-height:2;
+padding:20px;
+max-width:900px;
+}
+
+.quote-animation{
+text-align:center;
+font-size:30px;
+font-weight:bold;
+line-height:2;
+padding:20px;
+max-width:900px;
+}
+
+.quote-animation span{
+display:inline-block;
+color:#484848;
+animation:animateText 2s infinite linear;
+}
+
+.quote-animation span:nth-child(1){animation-delay:.1s;}
+.quote-animation span:nth-child(2){animation-delay:.2s;}
+.quote-animation span:nth-child(3){animation-delay:.3s;}
+.quote-animation span:nth-child(4){animation-delay:.4s;}
+.quote-animation span:nth-child(5){animation-delay:.5s;}
+.quote-animation span:nth-child(6){animation-delay:.6s;}
+.quote-animation span:nth-child(7){animation-delay:.7s;}
+.quote-animation span:nth-child(8){animation-delay:.8s;}
+.quote-animation span:nth-child(9){animation-delay:.9s;}
+.quote-animation span:nth-child(10){animation-delay:1s;}
+
+@keyframes animateText{
+
+0%{
+color:#484848;
+text-shadow:none;
+}
+
+20%{
+color:#fff900;
+text-shadow:
+0 0 7px #fff900,
+0 0 20px #ff6cff;
+}
+
+40%{
+color:#ff6200;
+text-shadow:
+0 0 7px #fff900,
+0 0 20px #ff6200;
+}
+
+60%{
+color:#00b7ff;
+text-shadow:
+0 0 7px #00b7ff,
+0 0 20px #00b7ff;
+}
+
+80%{
+color:#c801fa;
+text-shadow:
+0 0 7px #fff900,
+0 0 20px #ff6c00;
+}
+
+100%{
+color:#484848;
+text-shadow:none;
+}
+
+}
+video{
+width:90%;
+max-width:500px;
+border-radius:20px;
+box-shadow:0 0 30px rgba(255,255,255,.2);
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+
+<div id="page1" class="page">
+
+<div class="container">
+<div class="text">FRIEND</div>
+<div class="fill">FRIEND</div>
+<div class="beam"></div>
+<div class="ball"></div>
+</div>
+
+<button class="btn" onclick="next1()">
+Next ❤️
+</button>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div id="page2" class="page" style="display:none;">
+
+<div class="quote-animation">
+
+
+<span>স</span>
+<span>ব</span>
+<span>কি</span>
+<span>ছু</span>
+<span></span>
+<span></span>
+<span>&nbsp;</span>
+
+<span>চি</span>
+<span>র</span>
+<span>কা</span>
+<span>ল</span>
+<span></span>
+<span></span>
+<span>&nbsp;</span>
+
+<span>এ</span>
+<span>ক</span>
+<span>&nbsp;</span>
+
+<span>থা</span>
+<span>কে</span>
+<span></span>
+<span></span>
+<span>&nbsp;</span>
+
+<span>না</span>
+<span></span>
+<span>,</span>
+
+<br><br>
+
+<span>তা</span>
+<span>ই</span>
+<span></span>
+<span>&nbsp;</span>
+
+<span>জী</span>
+<span>ব</span>
+<span>নে</span>
+<span>র</span>
+<span></span>
+<span></span>
+<span>&nbsp;</span>
+
+<span>কি</span>
+<span>ছু</span>
+<span></span>
+<span></span>
+<span>&nbsp;</span>
+
+<span>সু</span>
+<span>ন্দ</span>
+<span>র</span>
+<span></span>
+<span></span>
+<span></span>
+<span>&nbsp;</span>
+
+<span>মু</span>
+<span>হূ</span>
+<span>র্ত</span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+
+<br><br>
+
+<span>শু</span>
+<span>ধু</span>
+<span></span>
+<span></span>
+<span>&nbsp;</span>
+
+<span>স্মৃ</span>
+<span>তি</span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span>&nbsp;</span>
+
+<span>হ</span>
+<span>য়ে</span>
+<span></span>
+<span></span>
+<span>&nbsp;</span>
+
+<span>র</span>
+<span>য়ে</span>
+<span></span>
+<span></span>
+<span>&nbsp;</span>
+
+<span>যা</span>
+<span>য়</span>
+<span></span>
+<span>।</span>
+<span>💫</span>
+
+
+</div>
+
+<button class="btn" onclick="next2()">
+Next ✨
+</button>
+
+</div>
+
+<!-- PAGE 3 -->
+
+<div id="page3" class="page" style="display:none;">
+
+<video id="myVideo" controls autoplay >
+<source src="friend.mp4" type="video/mp4">
+</video>
+
+</div>
+
+<script>
+function next1(){
+document.getElementById("page1").style.display="none";
+document.getElementById("page2").style.display="flex";
+}
+
+function next2(){
+document.getElementById("page2").style.display="none";
+document.getElementById("page3").style.display="flex";
+
+const video = document.getElementById('myVideo');
+    video.muted = false;
+    video.play();
+}
+</script>
+
+</body>
+</html>
